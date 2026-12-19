@@ -1,0 +1,13 @@
+order_id,order_date,city,category,amount_inr,quantity,legacy_flag
+101,2026-12-01,Bengaluru,Electronics,15000,1,old
+102,2026-12-02,Mumbai,Clothing,2200,2,old
+103,2026-12-02,Kochi,Electronics,12500,1,old
+104,2026-12-03,Delhi,Groceries,850,5,old
+105,2026-12-03,Bengaluru,Groceries,1200,3,old
+106,2026-12-04,Kochi,Clothing,1800,2,old
+107,2026-12-05,Mumbai,Electronics,28000,2,old
+108,2026-12-05,Chennai,Groceries,650,4,old
+109,2026-12-06,Delhi,Clothing,3100,3,old
+110,2026-12-07,Bengaluru,Clothing,2400,2,old
+111,2026-12-08,Kochi,Groceries,950,4,old
+112,2026-12-09,Chennai,Electronics,19000,1,old
