@@ -39,7 +39,9 @@ def exclude_id_columns(columns: list[str]) -> list[str]:
     return [
         col
         for col in columns
-        if col.lower() != "id" and not col.lower().endswith("_id") and col.lower() != "passengerid"
+        if col.lower() != "id"
+        and not col.lower().endswith("_id")
+        and col.lower() != "passengerid"
     ]
 
 
@@ -57,7 +59,7 @@ def run_eda(df: pd.DataFrame, out_dir: Path, dataset_label: str) -> None:
     null_pct = (null_counts / max(len(df), 1) * 100).round(2)
     null_table = pd.DataFrame({"missing": null_counts, "pct": null_pct})
     print("\n--- Missing Values ---")
-    print(null_table[null_table["missing"] > 0].if_empty_fallback if False else null_table)
+    print(null_table)
 
     numeric_all = df.select_dtypes(include=[np.number]).columns.tolist()
     numeric_features = exclude_id_columns(numeric_all)
@@ -68,7 +70,7 @@ def run_eda(df: pd.DataFrame, out_dir: Path, dataset_label: str) -> None:
     else:
         print("No numeric feature columns found.")
 
-    # 2. Numeric distributions
+    # 2. Numeric distributions & correlation heatmap
     if numeric_features:
         n_cols = min(3, len(numeric_features))
         n_rows = int(np.ceil(len(numeric_features) / n_cols))
@@ -76,7 +78,11 @@ def run_eda(df: pd.DataFrame, out_dir: Path, dataset_label: str) -> None:
         axes_arr = np.atleast_1d(axes).ravel()
 
         for ax, col in zip(axes_arr, numeric_features):
-            series = pd.to_numeric(df[col], errors="coerce").replace([np.inf, -np.inf], np.nan).dropna()
+            series = (
+                pd.to_numeric(df[col], errors="coerce")
+                .replace([np.inf, -np.inf], np.nan)
+                .dropna()
+            )
             if series.empty:
                 ax.set_visible(False)
                 continue
@@ -90,35 +96,58 @@ def run_eda(df: pd.DataFrame, out_dir: Path, dataset_label: str) -> None:
         plt.savefig(out_dir / "numeric_distributions.png", dpi=150)
         plt.close()
 
-        # 3. Correlation heatmap (finite guard, no ID leakage)
-        if len(numeric_features) >= 2:
+        corr_cols = [
+            col
+            for col in numeric_features
+            if pd.to_numeric(df[col], errors="coerce")
+            .replace([np.inf, -np.inf], np.nan)
+            .nunique(dropna=True)
+            > 1
+        ]
+        if len(corr_cols) >= 2:
             corr = (
-                df[numeric_features]
+                df[corr_cols]
                 .replace([np.inf, -np.inf], np.nan)
                 .corr(numeric_only=True)
             )
-            plt.figure(figsize=(max(6, len(numeric_features) * 0.95), max(5, len(numeric_features) * 0.85)))
-            sns.heatmap(corr, annot=True, fmt=".2f", cmap="coolwarm", center=0, square=True)
+            plt.figure(
+                figsize=(
+                    max(6, len(corr_cols) * 0.95),
+                    max(5, len(corr_cols) * 0.85),
+                )
+            )
+            sns.heatmap(
+                corr, annot=True, fmt=".2f", cmap="coolwarm", center=0, square=True
+            )
             plt.title(f"Correlation Heatmap — {dataset_label}")
             plt.tight_layout()
             plt.savefig(out_dir / "correlation_heatmap.png", dpi=150)
             plt.close()
 
-    # 4. Top-10 category counts
-    cat_cols = df.select_dtypes(include=["object", "category", "string", "bool"]).columns.tolist()
-    cat_cols = [c for c in cat_cols if c.lower() != "name"]
-    for col in cat_cols[:4]:
-        top10 = df[col].astype("string").fillna("<MISSING>").value_counts().head(10)
+    # 3. Top-10 category counts
+    cat_cols = [
+        c
+        for c in df.select_dtypes(
+            include=["object", "category", "string", "bool"]
+        ).columns
+        if c.lower() != "name"
+    ]
+    for cat_col in cat_cols[:4]:
+        top10 = (
+            df[cat_col].astype("string").fillna("<MISSING>").value_counts().head(10)
+        )
+        if top10.empty:
+            continue
         plt.figure(figsize=(8.5, 4.2))
         sns.barplot(x=top10.values, y=top10.index.astype(str))
-        plt.title(f"Top-10 Categories: {col}")
+        plt.title(f"Top-10 Categories: {cat_col}")
         plt.xlabel("Count")
-        plt.ylabel(col)
+        plt.ylabel(cat_col)
         plt.tight_layout()
-        plt.savefig(out_dir / f"top10_{col}.png", dpi=150)
+        plt.savefig(out_dir / f"top10_{cat_col}.png", dpi=150)
         plt.close()
 
-    # 5. Starter narrative + 5-observation report
+    # 4. Starter narrative + 5-observation report
     report_path = out_dir / "eda_report.md"
     top_missing = null_table.sort_values("missing", ascending=False).head(3).to_dict("index")
     report_lines = [
@@ -150,14 +179,25 @@ def run_eda(df: pd.DataFrame, out_dir: Path, dataset_label: str) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Run W1D4 Exploratory Data Analysis.")
-    parser.add_argument("--csv", type=Path, default=None, help="Optional CSV path (e.g., data/train.csv).")
-    parser.add_argument("--out-dir", type=Path, default=Path("w1d4-eda/outputs"), help="Output folder.")
+    parser.add_argument(
+        "--csv", type=Path, default=None, help="Optional CSV path (e.g., data/train.csv)."
+    )
+    parser.add_argument(
+        "--out-dir",
+        type=Path,
+        default=Path("w1d4-eda/outputs"),
+        help="Output folder.",
+    )
     args = parser.parse_args()
 
     student_df = build_student_playground()
     print("=== Student Playground Summary ===")
     print(student_df[["name", "avg_score", "grade", "attended"]].head())
-    print(student_df.groupby("attended", observed=False)["avg_score"].agg(["mean", "count"]).round(2))
+    print(
+        student_df.groupby("attended", observed=False)["avg_score"]
+        .agg(["mean", "count"])
+        .round(2)
+    )
     run_eda(student_df, args.out_dir / "student_playground", "Student Playground")
 
     if args.csv is not None:
