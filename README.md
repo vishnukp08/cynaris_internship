@@ -1,6 +1,13 @@
-﻿# Cynaris Solutions AI/ML Internship — Week 2
+# Cynaris Solutions AI/ML Internship
 
-Work log and deliverables for Internship ID: INT-02710 on branch `feat/aiml-W2-vishnu`.
+Work log and deliverables for Internship ID: INT-02710 on branches `feat/aiml-W1-vishnu` (Week 1) and `feat/aiml-W2-vishnu` (Week 2).
+
+## Week 1 Structure
+- `w1d1-numpy/` - NumPy fundamentals
+- `w1d2-pandas/` - Pandas data manipulation
+- `w1d3-data_cleaning/` - Data cleaning and standardization
+- `w1d4-eda/` - Exploratory Data Analysis
+- `w1d5-data_visualization/` - Data visualization with Matplotlib and Seaborn
 
 ## Week 2 Structure
 - `w2d1/` - Feature engineering basics
@@ -21,4 +28,3 @@ Work log and deliverables for Internship ID: INT-02710 on branch `feat/aiml-W2-v
 - **Verify outputs:** Confirm generated artifacts/charts/reports exist under `artifacts/` or `outputs/` and terminal evidence is saved in `screenshots/`.
 - **Keep scope clean:** Keep all Week 2 scripts, outputs, and notes inside `week_2/` (leaving `week_1/` untouched), run `python -m pytest -q` before committing, and keep `.venv/` and untracked scratch files out of Git.
 - **Commit & push:** Stage code and artifacts separately (keep `.venv/` ignored), make at least 2 descriptive commits, push to `origin/feat/aiml-W2-vishnu`, and update PR #4 (`feat/aiml-W2-vishnu` -> `main`).
-
