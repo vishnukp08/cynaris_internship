@@ -15,7 +15,10 @@ Work log and deliverables for Internship ID: INT-02710 on branch `feat/aiml-W2-v
 3. `pip install -r requirements.txt`
 
 ## Workflow
-- Keep all Week 2 scripts, outputs, and notes inside `week_2/` (leaving `week_1/` untouched).
-- Run `python -m pytest -q` before committing; keep `.venv` and untracked scratch files out of Git.
-- Submit progress via Pull Request #4 (`feat/aiml-W2-vishnu` -> `main`).
+- **Checkout branch:** Switch to `feat/aiml-W2-vishnu` and pull latest changes (`git checkout feat/aiml-W2-vishnu`).
+- **Run module:** Activate `.venv` and execute the day's script from the repo root (e.g., `python .\week_2\w2d5-ml_pipeline\ml_pipeline.py`).
+- **CIA review:** Complete at least 2 CIA Full Stack Mentor Mode reviews (code quality, edge cases, and Git/artifact hygiene) before finalizing.
+- **Verify outputs:** Confirm generated artifacts/charts/reports exist under `artifacts/` or `outputs/` and terminal evidence is saved in `screenshots/`.
+- **Keep scope clean:** Keep all Week 2 scripts, outputs, and notes inside `week_2/` (leaving `week_1/` untouched), run `python -m pytest -q` before committing, and keep `.venv/` and untracked scratch files out of Git.
+- **Commit & push:** Stage code and artifacts separately (keep `.venv/` ignored), make at least 2 descriptive commits, push to `origin/feat/aiml-W2-vishnu`, and update PR #4 (`feat/aiml-W2-vishnu` -> `main`).
 
