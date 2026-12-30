@@ -1,0 +1,16 @@
+|--- the <= 0.20
+|   |--- quality <= 0.40
+|   |   |--- overall <= 0.30
+|   |   |   |--- works <= 0.23
+|   |   |   |   |--- helpful <= 0.25
+|   |   |   |   |   |--- class: 0
+|   |   |   |   |--- helpful >  0.25
+|   |   |   |   |   |--- class: 1
+|   |   |   |--- works >  0.23
+|   |   |   |   |--- class: 1
+|   |   |--- overall >  0.30
+|   |   |   |--- class: 1
+|   |--- quality >  0.40
+|   |   |--- class: 1
+|--- the >  0.20
+|   |--- class: 1
