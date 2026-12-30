@@ -1,0 +1,2 @@
+model,accuracy,test_size
+decision_tree_max_depth_5,0.5,4
