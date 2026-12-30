@@ -4,6 +4,7 @@ Work log and weekly submissions for Internship ID: INT-02710.
 
 ## Week 3 Structure
 - `w3d1-linear_regression/` - Linear Regression, RidgeCV, LassoCV, evaluation metrics, and residual diagnostics
+- `w3d2-logistic_regression&classification/` - Logistic Regression `C` sweep, `LinearRegression`/`Ridge`/`Lasso` comparison, `outputs/`, and `screenshots/`
 
 ## Setup
 1. python -m venv .venv
