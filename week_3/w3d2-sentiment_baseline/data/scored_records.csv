@@ -1,0 +1,21 @@
+text,sentiment,predicted_label,predicted_confidence
+"I love this product, works great!",1,1,0.84
+Amazing quality and fast delivery,1,1,0.78
+Best purchase I made this year,1,1,0.58
+Super helpful support team,1,1,0.79
+Really happy with the results,1,1,0.81
+Exceeded my expectations completely,1,1,0.83
+Clean interface and easy to use,1,1,0.59
+Solid value for the price,1,1,0.82
+Would definitely recommend to friends,1,1,0.84
+Fantastic experience overall,1,1,0.81
+"Terrible quality, broke on day one",0,0,0.79
+Worst customer service ever,0,0,0.69
+Total waste of money,0,0,0.76
+Stopped working after two hours,0,1,0.59
+Very disappointed with this item,0,0,0.76
+Late delivery and damaged box,0,0,0.68
+App crashes every time I open it,0,1,0.59
+"Do not buy this, complete scam",0,0,0.73
+Poor build and cheap materials,0,0,0.81
+Extremely frustrating experience,0,0,0.64
