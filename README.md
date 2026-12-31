@@ -1,19 +1,16 @@
-# Cynaris Solutions AI/ML Internship
+# W3D4 – Train Best Model & Model Card
 
-Work log and weekly submissions for Internship ID: INT-02710.
+Final candidate selection, full-dataset retraining, and model card deliverable for the **Sentiment Analysis with HuggingFace Transformers** practice project (Cynaris Solutions AI/ML Internship, `INT-02710`).
 
-## Week 3 Structure
-- `w3d1-linear_regression/` - Linear Regression, RidgeCV, LassoCV, evaluation metrics, and residual diagnostics
-- `w3d2-logistic_regression&classification/` - Logistic Regression `C` sweep, `LinearRegression`/`Ridge`/`Lasso` comparison, `outputs/`, and `screenshots/`
+## Overview
+This module reads `models/results.csv` (ranking `RandomForestClassifier` at `0.50` accuracy on `2026-12-30` ahead of `LogisticRegression` at `0.25` on `2026-12-29`), resolves `preprocessing/pipeline.py` from `w3d2-sentiment_baseline` via `sys.path` fallback, retrains `RandomForestClassifier` (`n_estimators=200`, `random_state=42`) on the full dataset, serializes the model to `models/best_model.pkl`, and writes `models/model_card.md`.
 
-## Setup
-1. python -m venv .venv
-2. .\.venv\Scripts\Activate.ps1
-3. pip install -r requirements.txt
-
-## Workflow
-1. **Checkout branch:** Switch to `feat/aiml-W3-vishnu` and pull latest changes (`git checkout feat/aiml-W3-vishnu`).
-2. **Run module:** Activate `.venv` and execute the day's script from the repo root (e.g., `python .\week_3\w3d1-linear_regression\linear_regression-scikit-learn.py`).
-3. **CIA review:** Complete at least 2 CIA Full Stack Mentor Mode reviews (scaling/leakage checks, coefficient/residual validation, and Git/artifact hygiene) before finalizing.
-4. **Verify outputs:** Confirm generated charts exist under `outputs/` and terminal evidence is saved in `screenshots/`.
-5. **Commit & push:** Stage code and artifacts separately (keep `.venv/` ignored), make at least 2 descriptive commits, push to `origin/feat/aiml-W3-vishnu`, and update PR #5.
+## Folder Structure
+```text
+w3d4-sentiment_baseline/
+├── models/
+│   ├── best_model.pkl            # Serialized RandomForestClassifier candidate (joblib)
+│   ├── model_card.md             # Model metadata, dataset shape, score, and limitations
+│   └── results.csv               # Experiment comparison log
+├── project_task_day4.py          # Selection, retraining, serialization, and model card script
+└── README.md                     # Module documentation
