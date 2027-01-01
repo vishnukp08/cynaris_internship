@@ -1,20 +1,13 @@
 # Cynaris Solutions AI/ML Internship
 
-Work log and deliverables for Internship ID: INT-02710 on branches `feat/aiml-W1-vishnu` (Week 1) and `feat/aiml-W2-vishnu` (Week 2).
+Work log and weekly submissions for Internship ID: INT-02710.
 
-## Week 1 Structure
-- `w1d1-numpy/` - NumPy fundamentals
-- `w1d2-pandas/` - Pandas data manipulation
-- `w1d3-data_cleaning/` - Data cleaning and standardization
-- `w1d4-eda/` - Exploratory Data Analysis
-- `w1d5-data_visualization/` - Data visualization with Matplotlib and Seaborn
-
-## Week 2 Structure
-- `w2d1/` - Feature engineering basics
-- `w2d2-feature_scaling&evaluation/` — Feature scaling, imputation, and selection (`KNNImputer`, `RobustScaler`, `SelectKBest`, baseline evaluation)
-- `w2d3-model_selection&tuning/` — Model selection and hyperparameter tuning
-- `w2d4-train_test_split&cross_validation/` — Leak-free train/test splitting, `ColumnTransformer` + `Ridge` pipeline, 5-fold cross-validation, and `pytest` checks
-- `w2d5-ml_pipeline/` — End-to-end Titanic preprocessing pipeline (`ml_pipeline.py`, `tests/test_preprocess.py`, `artifacts/titanic_w2/`, `data/`, `screenshots/`)
+## Week 3 Structure
+- `w3d1-linear_regression/` - Linear Regression, RidgeCV, LassoCV, evaluation metrics, and residual diagnostics
+- `w3d2-logistic_regression&classification/` - Logistic Regression `C` sweep, `LinearRegression`/`Ridge`/`Lasso` comparison, `outputs/`, and `screenshots/`
+- `w3d3-decision_tree&random_forest/` - Guarded Iris Decision Tree (`GridSearchCV` + `StratifiedKFold`), Random Forest comparison, feature importance chart (`outputs/`), and `screenshots/`
+- `w3d4-svm&knn/` - Leak-free Random Forest depth/`n_estimators` study (`oob_score`), permutation vs. MDI importance audit, correlation-based redundancy check, scaled `SVC`/`KNN` baselines, `outputs/`, and `screenshots/`
+- `w3d5-hyperparameter_tuning/` - Wine dataset hyperparameter tuning (`GridSearchCV` for SVM, `RandomizedSearchCV` for KNN), shared `StratifiedKFold`, `CalibratedClassifierCV` migration, `nested_svm_score()` debiasing, confusion-matrix error analysis, `test_tuning.py`, and `screenshots/`
 
 ## Setup
 1. `python -m venv .venv`
@@ -22,9 +15,8 @@ Work log and deliverables for Internship ID: INT-02710 on branches `feat/aiml-W1
 3. `pip install -r requirements.txt`
 
 ## Workflow
-- **Checkout branch:** Switch to `feat/aiml-W2-vishnu` and pull latest changes (`git checkout feat/aiml-W2-vishnu`).
-- **Run module:** Activate `.venv` and execute the day's script from the repo root (e.g., `python .\week_2\w2d5-ml_pipeline\ml_pipeline.py`).
-- **CIA review:** Complete at least 2 CIA Full Stack Mentor Mode reviews (code quality, edge cases, and Git/artifact hygiene) before finalizing.
-- **Verify outputs:** Confirm generated artifacts/charts/reports exist under `artifacts/` or `outputs/` and terminal evidence is saved in `screenshots/`.
-- **Keep scope clean:** Keep all Week 2 scripts, outputs, and notes inside `week_2/` (leaving `week_1/` untouched), run `python -m pytest -q` before committing, and keep `.venv/` and untracked scratch files out of Git.
-- **Commit & push:** Stage code and artifacts separately (keep `.venv/` ignored), make at least 2 descriptive commits, push to `origin/feat/aiml-W2-vishnu`, and update PR #4 (`feat/aiml-W2-vishnu` -> `main`).
+1. **Checkout branch:** Switch to `feat/aiml-W3-vishnu` and pull latest changes (`git checkout feat/aiml-W3-vishnu`).
+2. **Run module:** Activate `.venv` and execute the day's script from the repo root (e.g., `python .\week_3\w3d5-hyperparameter_tuning\w3d5_tuning.py` and `pytest .\week_3\w3d5-hyperparameter_tuning\test_tuning.py`).
+3. **CIA review:** Complete at least 2 CIA Full Stack Mentor Mode reviews (scaling/leakage checks, CV/metric scoring, feature-importance/model-selection validation, and Git/artifact hygiene) before finalizing.
+4. **Verify outputs:** Confirm generated CSVs/charts exist under `outputs/` and terminal evidence is saved in `screenshots/`.
+5. **Commit & push:** Stage code and artifacts separately (keep `.venv/` ignored), make at least 2 descriptive commits, push with `git push origin HEAD:feat/aiml-W3-vishnu`, and update PR #5.
