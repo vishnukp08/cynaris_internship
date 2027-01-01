@@ -1,19 +1,14 @@
-# Cynaris Solutions AI/ML Internship
+# W3D5 – Design Enhancement Plan
 
-Work log and weekly submissions for Internship ID: INT-02710.
+Enhancement planning deliverable for the **Sentiment Analysis with HuggingFace Transformers** practice project (Cynaris Solutions AI/ML Internship, `INT-02710`) ahead of Week 4 fine-tuning and mentor sign-off.
 
-## Week 3 Structure
-- `w3d1-linear_regression/` - Linear Regression, RidgeCV, LassoCV, evaluation metrics, and residual diagnostics
-- `w3d2-logistic_regression&classification/` - Logistic Regression `C` sweep, `LinearRegression`/`Ridge`/`Lasso` comparison, `outputs/`, and `screenshots/`
+## Overview
+This module contains the completed `docs/enhancement_plan.md` outlining the Week 4 upgrade path from the tabular/TF-IDF baseline (`RandomForestClassifier` at `0.50` accuracy on `2026-12-30` vs. `LogisticRegression` at `0.25` on `2026-12-29` in `models/results.csv`) to a fine-tuned HuggingFace Transformer (`distilbert-base-uncased` or `roberta-base`) on a custom e-commerce reviews dataset. It documents the goal, technique, conservative target metric lift, 3 time-estimated implementation steps (< 2 hours each), new dependencies, files to modify, and risk/fallback strategy.
 
-## Setup
-1. python -m venv .venv
-2. .\.venv\Scripts\Activate.ps1
-3. pip install -r requirements.txt
-
-## Workflow
-1. **Checkout branch:** Switch to `feat/aiml-W3-vishnu` and pull latest changes (`git checkout feat/aiml-W3-vishnu`).
-2. **Run module:** Activate `.venv` and execute the day's script from the repo root (e.g., `python .\week_3\w3d1-linear_regression\linear_regression-scikit-learn.py`).
-3. **CIA review:** Complete at least 2 CIA Full Stack Mentor Mode reviews (scaling/leakage checks, coefficient/residual validation, and Git/artifact hygiene) before finalizing.
-4. **Verify outputs:** Confirm generated charts exist under `outputs/` and terminal evidence is saved in `screenshots/`.
-5. **Commit & push:** Stage code and artifacts separately (keep `.venv/` ignored), make at least 2 descriptive commits, push to `origin/feat/aiml-W3-vishnu`, and update PR #5.
+## Folder Structure
+```text
+w3d5-sentiment_baseline/
+├── docs/
+│   └── enhancement_plan.md       # Filled-in Week 4 enhancement plan for mentor review
+├── project_task_day5.py          # Template generator script (optional)
+└── README.md                     # Module documentation
